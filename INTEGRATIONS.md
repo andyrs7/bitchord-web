@@ -1,35 +1,29 @@
-# Owner setup: Spotify and YouTube
+# Paste a playlist — no account connection needed
 
-Music discovery works without these credentials: Home requests publicly streamable Audius music and includes curated YouTube artist videos in official players. Shared public Spotify/YouTube links can be opened in provider players without BitChord account access. In-app full YouTube search and personal library imports need separate setup below.
+1. In Spotify, YouTube, YouTube Music, Pandora or another supported music app, open the playlist.
+2. Choose Share, then Copy link. Use a playlist link rather than a sign-in or account-settings URL.
+3. In BitChord, choose **Paste a playlist link** on Home, or open **Library**.
+4. Paste into Playlist or music share link. You can use Paste from clipboard, or tap and hold the box and choose Paste if clipboard permission is unavailable.
+5. Add a name if you want and tap **Save playlist**. The link stays in this browser on this device. Rename or remove it any time.
 
-Only configure apps you own. Never copy sample credentials or another developer's IDs. No client secret, password or user access token belongs in this repository. If a client secret has been shared, rotate it in the provider dashboard. None is needed by this browser implementation.
+| Service/link | What happens |
+| --- | --- |
+| Full Spotify playlist, album, artist or track link | Opens in Spotify's official embedded player; also offers Open in Spotify |
+| YouTube / YouTube Music playlist or video link | Opens in YouTube's visible official player; also offers Open in YouTube |
+| Short spotify.link URL | Opens Spotify externally. To embed it here, copy the full open.spotify.com link after opening it in Spotify |
+| Pandora playlist/station or pandora.app.link share link | Opens Pandora's website or app |
+| Apple Music, SoundCloud, Deezer, TIDAL, Amazon Music share link | Opens that provider's website or app |
 
-## Spotify
+Saving a link does **not** download the songs, copy the track list, migrate a playlist between services or bypass subscriptions. Changes to a playlist remain managed by its provider; BitChord opens that same link later. Your provider may require sign-in, a subscription, a shareable playlist or regional availability. YouTube playlists generally need to be public or unlisted for embedding; private items can remain unavailable. Pandora documents that its profile must be public for others to access shared playlists—only change that setting if you want the resulting sharing.
 
-1. Open https://developer.spotify.com/dashboard and create/manage your own app. The owner must personally review and accept any developer terms. Current access tiers/account requirements and user limits are controlled by Spotify; the Personal tier is for personal/noncommercial use and serves up to five users. Check current requirements in the dashboard, including Premium and test-user eligibility.
-2. Register this exact Redirect URI: `https://andyrs7.github.io/bitchord-web/`. Select Web API for read-only playlist/library access.
-3. Put the public Client ID in `spotifyClientId` in `config.js`. Keep any Client Secret out of the browser and GitHub.
-4. Add eligible users in Spotify's app user management where required. Sign-in uses PKCE/S256, random validated state, a ten-minute callback lifetime, and read scopes `playlist-read-private playlist-read-collaborative user-library-read`.
-5. Test real consent, cancel/deny, all playlist pages, liked songs, playlist entries, expiry/refresh, reconnect and disconnect. Spotify playback is an official embed, not the Web Playback SDK; importing playlists does not unlock full-song/Premium playback. Full playback availability is decided by Spotify and the account/browser.
+BitChord does not need Client IDs, API keys, client secrets, passwords or OAuth connections for this workflow. Account connection code has been removed. No developer setup or paid backend is needed.
 
-References: https://developer.spotify.com/personal/documentation/web-api/tutorials/user-authorization-with-pkce and https://developer.spotify.com/personal/documentation/web-api/references/changes/december-2026.
+## Privacy and storage
 
-## Google / YouTube playlists
+Links and names are saved locally in your browser. Removing one deletes only BitChord's saved link, not the original provider playlist. Clearing website data removes the shelf and any imported local music. If browser storage is unavailable/full, the app says links are session-only. Keep original playlist links elsewhere if important.
 
-1. In https://console.cloud.google.com/, create/select a project you own. Enable YouTube Data API v3. Configure the OAuth consent screen with the app name, appropriate audience, homepage, privacy policy URL and requested read-only scope. The owner must review any terms/verification requirements.
-2. Create an OAuth Client ID of type Web application. Authorized JavaScript origin: `https://andyrs7.github.io` (no path). The Google Identity Services popup token model does not use the Spotify redirect URI.
-3. Add your eligible test accounts if the app is in testing. Request only `https://www.googleapis.com/auth/youtube.readonly`. Sensitive-scope verification and test-user limits may apply before public use.
-4. Put the public web Client ID (ending in `.apps.googleusercontent.com`) in `googleClientId` in `config.js`.
-5. Test consent, declined scope, blocked/closed popups, pagination, empty channels, token expiry and disconnect/revocation on a real account.
+## Owner notes
 
-This is **YouTube playlist access**, not an unofficial YouTube Music API. Only playlists/entries exposed by YouTube Data API are imported. YouTube Music-specific shelves, recommendations, uploads, subscriptions or complete liked-song collections are not guaranteed to be exposed. YouTube content remains in a visible official video player; background-only playback is not provided.
+Run `node --test tests/*.test.js` and JavaScript syntax checks before publishing. Bump the service-worker cache and module/style versions together for code changes. Preserve the original BitChord license and attribution.
 
-References: https://developers.google.com/identity/oauth2/web/guides/use-token-model and https://developers.google.com/youtube/v3/docs/playlists/list.
-
-## Optional live YouTube search
-
-Create an API key restricted to YouTube Data API v3 and HTTP referrers for `https://andyrs7.github.io/bitchord-web/*`. Configure quotas in the Google console. This browser key is intentionally visible, so API and website restrictions are essential. Put the restricted key in `youtubeApiKey` in `config.js`. Search uses the Music category and embeddable-video filter. Without a key the app searches the featured selection and provides a clearly labeled external YouTube search link; it does not pretend to search all YouTube music internally.
-
-## Deploy and verify
-
-Run `node --test tests/*.test.js` and JavaScript syntax checks. When changing configuration or cached files, bump the service-worker cache version and the entry script/style query version together so installed users receive the update. Check the current provider policies before expanding usage. No paid backend or new service subscription has been created by this implementation.
+Official sharing references: https://help.pandora.com/s/article/Sharing-on-Pandora-1519949305261?language=en_US · https://support.google.com/youtube/answer/57793?hl=en · https://developer.spotify.com/personal/documentation/embeds/tutorials/creating-an-embed

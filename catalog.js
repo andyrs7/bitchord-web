@@ -32,23 +32,9 @@ export async function catalogTracks({query='',genre='',latest=false,signal}={}) 
   if(!Array.isArray(body.data))throw new Error('The music catalog returned an unexpected response.');
   return body.data.map(normalizeAudius).filter(Boolean);
 }
-export function parseProviderLink(value) {
-  const url=new URL(value);
-  if(url.protocol!=='https:' || url.username || url.password)throw new Error('Use an HTTPS Spotify or YouTube link.');
-  if(url.hostname==='open.spotify.com') {
-    const match=url.pathname.match(/^\/(?:intl-[a-z]+\/)?(playlist|album|track)\/([a-zA-Z0-9]{22})\/?$/);
-    if(match)return {provider:'Spotify',kind:match[1],id:match[2],url:`https://open.spotify.com/${match[1]}/${match[2]}`};
-  }
-  if(['youtube.com','www.youtube.com','music.youtube.com','m.youtube.com','youtu.be'].includes(url.hostname)) {
-    const list=url.searchParams.get('list');
-    if(list && /^[a-zA-Z0-9_-]{10,100}$/.test(list))return {provider:'YouTube',kind:'playlist',id:list,url:`https://www.youtube.com/playlist?list=${list}`};
-    const id=url.hostname==='youtu.be'?url.pathname.slice(1):url.searchParams.get('v');
-    if(/^[a-zA-Z0-9_-]{11}$/.test(id||''))return {provider:'YouTube',kind:'video',id,url:`https://www.youtube.com/watch?v=${id}`};
-  }
-  throw new Error('Paste a Spotify playlist, album or track link, or a YouTube video/playlist link. Short Spotify links need to be opened in Spotify first.');
-}
+export { parseShareLink as parseProviderLink } from './playlist-links.js?v=6';
 export function embedURL(item,origin) {
-  if(item.provider==='Spotify' && ['playlist','album','track'].includes(item.kind) && /^[a-zA-Z0-9]{22}$/.test(item.id))
+  if(item.provider==='Spotify' && ['playlist','album','track','artist'].includes(item.kind) && /^[a-zA-Z0-9]{22}$/.test(item.id))
     return `https://open.spotify.com/embed/${item.kind}/${item.id}`;
   if(item.provider==='YouTube') {
     const url=new URL('https://www.youtube.com/embed/'+(item.kind==='playlist'?'videoseries':item.id));
@@ -57,11 +43,4 @@ export function embedURL(item,origin) {
     url.searchParams.set('playsinline','1');url.searchParams.set('origin',origin);return url.href;
   }
   throw new Error('Unsupported provider content');
-}
-export async function publicYouTubeSearch(query,key,signal) {
-  if(!key)throw new Error('YouTube search in BitChord needs the site owner to finish API setup. You can search on YouTube with the link below.');
-  const url=new URL('https://www.googleapis.com/youtube/v3/search');
-  for(const [name,value] of Object.entries({key,q:query,part:'snippet',type:'video',videoCategoryId:'10',videoEmbeddable:'true',maxResults:'12'}))url.searchParams.set(name,value);
-  const response=await fetch(url,{signal});if(!response.ok)throw new Error('YouTube search is unavailable or its daily quota has been reached.');
-  const body=await response.json();return (body.items||[]).filter(t=>/^[a-zA-Z0-9_-]{11}$/.test(t.id?.videoId||'')).map(t=>({id:t.id.videoId,title:t.snippet.title,artist:t.snippet.channelTitle}));
 }

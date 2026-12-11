@@ -1,25 +1,25 @@
-# BitChord Web privacy and account data
+# BitChord Web privacy and saved links
 
-BitChord Web is an independent, static web app hosted on GitHub Pages. It is not affiliated with Spotify, YouTube, Google or Audius. It has no application backend, tracking scripts, advertising SDK or database server.
+BitChord Web is an independent static app hosted on GitHub Pages. It has no application backend, account system, tracking scripts, advertising SDK or server database. It is not affiliated with Spotify, YouTube, Google, Pandora or Audius.
 
-## Your files
+## What stays on your device
 
-Imported music files stay in your browser's IndexedDB. They are not uploaded by BitChord. Playback preferences and the last local selection/position are kept in browser storage. Remove a track in Library to delete its saved browser copy; clear this website's browser data to remove all local music and preferences. Keep original music files because browsers may evict storage.
+Imported audio files are stored in this browser's IndexedDB and are not uploaded by BitChord. Playlist share URLs and their names, playback preferences and the last local position are saved in browser storage. Remove a saved playlist link to delete only BitChord's bookmark; the original playlist is unchanged. Remove a local track to delete its browser copy. Clear the website's browser data to remove all saved links, imported music and preferences. Browsers may evict storage, so keep originals elsewhere.
 
-## Music discovery and provider players
+Saved links are revalidated when loaded. The app rejects embedded passwords, account-token URLs, unsafe protocols and unrecognized music hosts. Avoid pasting private account links or secrets. The app does not contact a provider merely to save a share link or try to read your private playlists.
 
-Discovery requests are sent directly from your browser to Audius. Searching sends the entered artist/song/genre to that provider. Audius supplies its own metadata, artwork and authorized stream endpoints; content and availability can change. Artwork may load from Audius content nodes and YouTube thumbnail servers.
+## Provider services
 
-Opening a YouTube or Spotify player contacts that provider and permits it to process information such as your IP address, browser data and provider cookies under its own privacy policy. YouTube playback uses an official, visible embedded player. We do not extract its audio, hide the video, block its ads or provide YouTube background playback. External search links send your search to YouTube only when opened. If the owner configures YouTube search, in-app searches are sent to Google's YouTube Data API.
+Opening a Spotify or YouTube embedded player contacts that service; it may use provider cookies, IP/browser information and its own sign-in or subscription rules. YouTube's video player stays visible and is removed when the page is hidden. BitChord does not extract YouTube audio, hide video playback or block ads.
 
-## Account connections
+Opening a saved external link, including Pandora and the other supported services, sends you to the provider's app or website in a separate tab. The provider determines access and playback. No BitChord account connection is made and no provider password is requested by BitChord. Links with provider sharing tokens can grant access to shareable content, so treat them according to the provider's sharing rules.
 
-When configured, Spotify sign-in requests read access to playlists and saved songs using OAuth with PKCE. Google sign-in requests read-only YouTube access to load playlists and playlist entries. You sign in directly with the provider; BitChord never receives your password. We do not request permission to alter playlists, upload videos or post on your behalf.
+Discovery searches are sent from your browser directly to Audius, which supplies streamable public music and artwork. YouTube thumbnails may load from YouTube's thumbnail servers. In-app YouTube search filters the curated selection; external YouTube search sends the search query to YouTube when you open its link.
 
-Access and refresh tokens are held only in page memory. Spotify's short-lived sign-in verifier/state are kept temporarily in this tab's sessionStorage and removed when the callback is handled or you disconnect. Private playlist data is displayed in page memory and not deliberately persisted, uploaded or shared with the other music provider. Reloading the page requires reconnection. GitHub Pages may process ordinary hosting access logs under GitHub's policies; BitChord's developer has no account-data backend.
+Account authorization code has been removed; there are no Client IDs, API keys, OAuth access tokens or refresh tokens needed for this version. The old temporary Spotify sign-in verifier/state is removed from this tab's storage when the playlist feature initializes. If you previously granted an unrelated provider app permission, manage that permission in your provider's account settings.
 
-Disconnect Spotify clears BitChord's in-memory session and displayed data. To revoke its underlying permission, use https://www.spotify.com/account/apps/. Disconnect YouTube clears displayed data and tokens and requests Google's permission revocation; you can also remove access at https://myaccount.google.com/permissions. Revocation may fail if network access is unavailable, so check provider settings when needed. You can contact the project maintainer through the repository at https://github.com/andyrs7/bitchord-web.
+GitHub Pages may process ordinary hosting access logs under GitHub's policies. BitChord has no account-data backend and does not sell personal data or use playlists to train AI models.
 
-Third-party policies: https://www.spotify.com/legal/privacy-policy/ and https://policies.google.com/privacy. Use of YouTube features is subject to https://www.youtube.com/t/terms. More information about Audius is available at https://audius.co/legal/privacy-policy.
+Provider policies: https://www.spotify.com/legal/privacy-policy/ · https://policies.google.com/privacy · https://www.youtube.com/t/terms · https://www.pandora.com/legal/ · https://audius.co/legal/privacy-policy
 
-This application does not sell personal data or use account/library data to train AI models.
+Project and maintainer: https://github.com/andyrs7/bitchord-web

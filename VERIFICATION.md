@@ -1,5 +1,12 @@
 # Verification
 
+## Saved share links update (0.4.0)
+
+- Replaced account connections and developer configuration with a saved-link playlist shelf. No OAuth, API keys or Client IDs are required or requested.
+- 26 automated tests passed before publication: existing playback/catalog checks plus share-text parsing, canonical duplicate links, YouTube Music playlist identity, external-only provider classification, unsafe/phishing/account URL rejection, saved-link reload validation, storage failures and capacity handling.
+- Spotify and YouTube use official embedded players for supported full links. Pandora and other supported services are explicitly external links; the UI does not claim to copy their tracks into BitChord.
+- Real browser save/reload/rename/remove, provider players and mobile layout are verified after publication where possible. Provider sign-in/private access and physical iPhone behavior remain provider/device-dependent.
+
 ## Discovery update (0.3.0)
 
 - 26 automated tests passed before publication, including prior playback regressions, ungated Audius catalog normalization, provider-URL validation, YouTube embed parameters, API failure handling, OAuth state/expiry validation, the RFC PKCE challenge test vector, secure pagination, refresh concurrency and disconnect-during-refresh.

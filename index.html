@@ -11,7 +11,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./assets/icon-180.png">
 <link rel="icon" href="./assets/icon-original.png">
-<link rel="stylesheet" href="./style.css?v=4">
+<link rel="stylesheet" href="./style.css?v=5">
 <title>BitChord Web</title>
 </head>
 <body>
@@ -21,12 +21,13 @@
 <div class="section-heading"><h1 id="heading">Home</h1><span id="track-count">0 tracks</span></div>
 <div id="discover">
 <div class="welcome discovery-hero"><span class="eyebrow">YOUR NEXT FAVORITE IS HERE</span><h2>Just press play.</h2><p>Discover music without an account. Stream Audius artists or pick a familiar song in YouTube's official player.</p><a class="primary" href="#music-search">Find your music</a></div>
+<div class="section-heading"><h2>Pick a familiar favorite</h2><span>YouTube</span></div><p class="hint">A curated selection from official artist channels. YouTube controls availability and playback; keep its player visible.</p><div id="featured-music" class="music-grid"></div>
 <form id="music-search" class="music-search"><label for="catalog-query">Search songs or artists</label><div class="search-line"><input id="catalog-query" type="search" placeholder="Try Bruno Mars, house, chill..." maxlength="160"><button type="submit">Search</button></div><label for="catalog-provider">Music source</label><select id="catalog-provider"><option value="audius">Audius — stream full available tracks</option><option value="youtube">YouTube — official videos</option></select></form>
 <div class="genre-chips" aria-label="Explore music"><button data-genre="">Discover</button><button data-genre="Electronic">Electronic</button><button data-genre="Hip-Hop/Rap">Hip-Hop</button><button data-genre="Pop">Pop</button><button data-genre="House">House</button><button id="fresh-music">Fresh picks</button></div>
 <div class="section-heading"><h2 id="catalog-heading">Discover on Audius</h2><button id="refresh-catalog" aria-label="Refresh music">Refresh</button></div>
 <p id="catalog-status" role="status" aria-live="polite">Loading music...</p><div id="catalog-results" class="music-grid"></div>
 <a id="youtube-search" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=official+music+videos">Search more music on YouTube ↗</a>
-<div class="section-heading"><h2>Pick a familiar favorite</h2><span>YouTube</span></div><p class="hint">A curated selection from official artist channels. YouTube controls availability and playback; keep its player visible.</p><div id="featured-music" class="music-grid"></div>
+
 <details class="link-card"><summary>Open a Spotify or YouTube link</summary><form id="provider-link-form"><label for="provider-link">Song, album or playlist URL</label><input id="provider-link" type="url" placeholder="https://open.spotify.com/playlist/..." required><button type="submit">Open official player</button></form><p class="hint">Public playlist links work without connecting an account. Private playlists may require the provider's app.</p></details>
 </div>
 <section id="account-panel" hidden aria-label="Connected music libraries"><h2>Your connected libraries</h2><p class="hint">Read your playlists here; playback stays with each provider. Account access lasts for this page session.</p>
@@ -88,5 +89,5 @@
 <button data-tab="Library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v18M10 3v18m6-18 5 17"/></svg><span>Library</span></button>
 </nav></footer>
 <audio id="audio" preload="metadata" playsinline></audio>
-<script type="module" src="./app.js?v=4"></script>
+<script type="module" src="./app.js?v=5"></script>
 </body></html>

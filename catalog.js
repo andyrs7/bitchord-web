@@ -22,7 +22,7 @@ export function normalizeAudius(track) {
 }
 export async function catalogTracks({query='',genre='',latest=false,signal}={}) {
   const url = new URL(query ? `${AUDIUS}/tracks/search` : `${AUDIUS}/tracks/trending`);
-  url.searchParams.set('limit','24'); url.searchParams.set('app_name','BitChordWeb');
+  url.searchParams.set('limit',query?'24':'12'); url.searchParams.set('app_name','BitChordWeb');
   if (query) { url.searchParams.set('query',query); if(latest)url.searchParams.set('sort_method','recent'); }
   else url.searchParams.set('time',latest?'week':'month');
   if (genre) url.searchParams.set('genre',genre);

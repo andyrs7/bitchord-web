@@ -1,6 +1,6 @@
 // BitChord Web adaptation, GPL-3.0. See README.md for original sources.
 import { audioURL, buildQueue, formatTime } from './player-state.js';
-import { mountDiscovery } from './discovery-ui.js';
+import { mountDiscovery } from './discovery-ui.js?v=5';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const audio = $('#audio'), icon = './assets/icon-original.png';
 let tracks = [], currentId = null, queue = [], history = [];
@@ -232,6 +232,7 @@ function showTab(name) {
   $$('[data-tab]').forEach(button => button.dataset.tab === name
     ? button.setAttribute('aria-current', 'page') : button.removeAttribute('aria-current'));
   render(); if (name === 'Search') $('#filter').focus();
+  window.scrollTo?.({top:0,behavior:'instant'});
 }
 $$('[data-tab]').forEach(button => { button.onclick = () => showTab(button.dataset.tab); });
 $('#filter').oninput = render;

@@ -5,6 +5,10 @@
 - 26 automated tests passed before publication, including prior playback regressions, ungated Audius catalog normalization, provider-URL validation, YouTube embed parameters, API failure handling, OAuth state/expiry validation, the RFC PKCE challenge test vector, secure pagination, refresh concurrency and disconnect-during-refresh.
 - Verified that the official public Audius trending endpoint returns streamable music without account credentials. Live-page CORS, stream decoding, layout and provider embeds are checked after deployment where the connected browser can reach the site.
 - Account Client IDs remain unconfigured. No real Spotify or Google OAuth consent, playlist import or account playback has been verified. Owner-supplied app configuration is required; example credentials from a screenshot are not used.
+- Live site: Home fetched 24 streamable Audius catalog entries (the final layout reduces default discovery to 12; search still requests 24). Searching for “honey” returned 24 results. “Eight In The Morning” by NOSAM decoded with approximately 164.6 seconds duration and playback advanced beyond four seconds, with readyState 4 and no media error.
+- “Die With A Smile” opened in the official YouTube iframe and played after its normal ad/Skip control, with approximately 252.3 seconds duration. No extraction or hidden player was used. The provider frame is removed on close, navigation or page hiding for YouTube.
+- YouTube-mode “Bruno Mars” search returned two curated matches and correctly disclosed that full in-app YouTube search needs owner API configuration. External YouTube search remains available.
+- Library correctly showed disabled account connection buttons with setup-required messages. Desktop browser console returned no error logs during these checks. At the requested iPhone-size viewport, document width and scroll width were both 415 CSS pixels (no horizontal page overflow).
 - Existing physical-iPhone limitations below still apply. YouTube intentionally uses visible official video playback and stops when the page is hidden.
 
 ## Before publication

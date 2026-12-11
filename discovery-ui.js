@@ -1,6 +1,6 @@
-import { config } from './config.js';
-import { catalogTracks, featured, safeHTTPS, parseProviderLink, embedURL, publicYouTubeSearch } from './catalog.js';
-import { SpotifyConnection, YouTubeConnection } from './accounts.js';
+import { config } from './config.js?v=5';
+import { catalogTracks, featured, safeHTTPS, parseProviderLink, embedURL, publicYouTubeSearch } from './catalog.js?v=5';
+import { SpotifyConnection, YouTubeConnection } from './accounts.js?v=5';
 
 const $=selector=>document.querySelector(selector);
 function element(tag,text,className) {const node=document.createElement(tag);if(text)node.textContent=text;if(className)node.className=className;return node;}

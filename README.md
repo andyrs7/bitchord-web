@@ -6,6 +6,14 @@
 
 An independent browser adaptation of [BitChord Desktop Revived 1.10.1 Final](https://github.com/Bntagaaa/BitChord-Desktop-Revived/tree/1.10.1-Final), itself based on [BitChord](https://github.com/kushagrasinghx/BitChord). Started from the prepared BitChord Web Preview. This is a limited web player, not a feature-complete desktop port or an official BitChord release.
 
+## Music without signing in
+
+Home now loads live, publicly streamable Audius music with search and genre filters. Featured songs from official YouTube artist channels use visible native YouTube players. Shared public Spotify tracks/albums/playlists and YouTube videos/playlists can be opened in official provider players. Music availability, provider playback and account requirements vary. Search results are attributed to their source; Audius is not the entire Spotify/YouTube catalog.
+
+Library keeps imported audio and also contains prepared read-only Spotify and YouTube playlist connectors. **Account connections are not enabled until the owner supplies their own registered public Client IDs and completes provider setup.** No credentials from online examples are used. See [INTEGRATIONS.md](./INTEGRATIONS.md) and [privacy/data handling](./PRIVACY.md).
+
+Spotify uses PKCE with validated state and in-memory tokens; playlist pages and liked songs are read, with playback through Spotify's official player. Google uses its official browser token model for YouTube playlists. This is not a complete YouTube Music library API. In-app live YouTube search is optional and needs a restricted API key; without it, YouTube search covers the featured selection and links to external YouTube search for more results.
+
 ## Listen
 
 Open the GitHub Pages site in Safari. Share → Add to Home Screen. Import audio you own or have permission to play, or add an authorized direct HTTPS audio URL. Tap Play before locking your phone. Local tracks are stored in IndexedDB on that device; the app does not upload them. Keep the originals because iOS can evict website storage. Direct audio links need internet access. Do not put private audio, passwords, account tokens or signed private URLs in this repository.
@@ -46,6 +54,6 @@ No desktop installation files or settings are modified. This repository contains
 
 ## Limitations and verification
 
-No YouTube Music catalog/extraction, Google/Spotify login, synced lyrics, AutoMix, crossfade, gapless guarantees, remote sync or complete original-screen parity. Authorized provider integrations would need a separate implementation through official playback APIs. Codec support depends on the browser; MP3/AAC/M4A/WAV are suitable files to try, and unsupported formats produce a visible error.
+No YouTube audio extraction, full YouTube Music-specific library access, synced lyrics, AutoMix, crossfade, gapless guarantees, remote sync or complete original-screen parity. Account OAuth is implemented but needs owner configuration and real-account testing. YouTube playback stops when the page is hidden; it is not a background audio source. Audius/direct/imported audio uses the native audio player with best-effort iPhone background controls. Spotify embed playback is controlled by Spotify. Codec support depends on the browser; unsupported formats produce a visible error.
 
 See [VERIFICATION.md](./VERIFICATION.md) for tests performed and the remaining real-device checklist.

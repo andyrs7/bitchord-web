@@ -1,5 +1,6 @@
 // BitChord Web adaptation, GPL-3.0. See README.md for original sources.
 import { audioURL, buildQueue, formatTime } from './player-state.js';
+import { mountDiscovery } from './discovery-ui.js';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const audio = $('#audio'), icon = './assets/icon-original.png';
 let tracks = [], currentId = null, queue = [], history = [];
@@ -54,7 +55,7 @@ function select(id, { autoplay = true, rebuild = true, remember = true } = {}) {
   currentId = id; pendingRestore = null;
   audio.src = track.file ? (objectURL = URL.createObjectURL(track.file)) : track.url;
   if (rebuild) queue = buildQueue(tracks, currentId, shuffle);
-  setMetadata(track); render(); updateTime(); saveSession();
+  discovery?.closeEmbed(); setMetadata(track); render(); updateTime(); saveSession();
   if (autoplay) play();
 }
 function play() {
@@ -123,10 +124,11 @@ function updateControls() {
   } catch {}
 }
 function render() {
+  const savedCount=tracks.filter(t=>!t.transient).length;
   const query = tab === 'Search' ? $('#filter').value.toLocaleLowerCase() : '';
   const list = $('#tracks'); list.replaceChildren();
   tracks.forEach(track => {
-    if (!`${track.title} ${track.artist || ''}`.toLocaleLowerCase().includes(query)) return;
+    if (track.transient || !`${track.title} ${track.artist || ''}`.toLocaleLowerCase().includes(query)) return;
     const row = document.createElement('div'); row.className = 'track' + (track.id === currentId ? ' active' : '');
     const button = document.createElement('button'), img = document.createElement('img'), label = document.createElement('span');
     img.src = icon; img.alt = ''; label.textContent = track.title; button.append(img, label);
@@ -137,11 +139,11 @@ function render() {
     remove.setAttribute('aria-label', `Remove ${track.title}`); remove.onclick = () => removeTrack(track.id);
     row.append(button, remove); list.append(row);
   });
-  $('#empty').hidden = Boolean(list.children.length);
-  $('#empty-title').textContent = tracks.length ? 'No matches' : 'Your music, your space';
-  $('#empty-detail').textContent = tracks.length ? 'Try another song name.'
+  $('#empty').hidden = tab === 'Home' || Boolean(list.children.length);
+  $('#empty-title').textContent = savedCount ? 'No matches' : 'Your music, your space';
+  $('#empty-detail').textContent = savedCount ? 'Try another song name.'
     : 'Add a few tracks to build your library. Your imported music stays on this device.';
-  $('#track-count').textContent = `${tracks.length} ${tracks.length === 1 ? 'track' : 'tracks'}`;
+  $('#track-count').textContent = `${savedCount} saved ${savedCount === 1 ? 'track' : 'tracks'}`;
   const upcoming = $('#queue'); upcoming.replaceChildren();
   queue.forEach(id => {
     const track = tracks.find(t => t.id === id); if (!track) return;
@@ -151,6 +153,9 @@ function render() {
   });
   if (!queue.length) upcoming.textContent = 'End of queue';
   const track = current(); $('#song').textContent = track?.title || 'No track selected';
+  $('#art').src = track?.artwork || icon;
+  $('#track-source').replaceChildren();
+  if(track?.source) { const link=document.createElement('a');link.href=track.source;link.textContent=`Listen on ${track.provider || 'source'}`;link.target='_blank';link.rel='noopener noreferrer';$('#track-source').append(link); }
   $('#artist').textContent = track?.artist || (track ? 'Your library' : '');
   $('#mini-title').textContent = track?.title || 'Choose something to play'; updateControls();
 }
@@ -220,7 +225,9 @@ $('#urlform').onsubmit = async event => {
 };
 function showTab(name) {
   tab = name; $('#heading').textContent = name;
-  $('#home-tools').hidden = name !== 'Home'; $('#filter').hidden = name !== 'Search';
+  $('#home-tools').hidden = name !== 'Library'; $('#filter').hidden = name !== 'Search';
+  $('#tracks').hidden = name === 'Home';
+  discovery.show(name);
   $('#now').hidden = true; $('#library').hidden = false;
   $$('[data-tab]').forEach(button => button.dataset.tab === name
     ? button.setAttribute('aria-current', 'page') : button.removeAttribute('aria-current'));
@@ -228,7 +235,7 @@ function showTab(name) {
 }
 $$('[data-tab]').forEach(button => { button.onclick = () => showTab(button.dataset.tab); });
 $('#filter').oninput = render;
-$('#expand').onclick = () => { $('#now').hidden = false; $('#library').hidden = true; $('#close').focus(); };
+$('#expand').onclick = () => { discovery.closeEmbed(); $('#now').hidden = false; $('#library').hidden = true; $('#close').focus(); };
 $('#close').onclick = () => { showTab(tab); $('#expand').focus(); };
 $('#now').onkeydown = event => { if (event.key === 'Escape') $('#close').click(); };
 async function initialize() {
@@ -254,4 +261,12 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
     await navigator.serviceWorker.ready; $('#offline-status').textContent = 'Offline app ready';
   }).catch(() => { $('#offline-status').textContent = 'Offline app unavailable'; });
 } else $('#offline-status').textContent = 'HTTPS needed for offline app';
-initialize(); render(); updateTime();
+let discovery = mountDiscovery({
+  pauseLocal:()=>{ stop(); render(); },
+  playTrack:(track,collection)=>{
+    tracks=[...tracks.filter(t=>!t.transient),...collection.map(t=>({...t,transient:true}))];
+    select(track.id); $('#now').hidden=false; $('#library').hidden=true; $('#close').focus();
+  }
+});
+audio.addEventListener('play',()=>discovery.closeEmbed());
+initialize(); render(); updateTime(); $('#tracks').hidden=true;

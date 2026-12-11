@@ -11,7 +11,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./assets/icon-180.png">
 <link rel="icon" href="./assets/icon-original.png">
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=4">
 <title>BitChord Web</title>
 </head>
 <body>
@@ -19,7 +19,23 @@
 <header><img src="./assets/logo.png" alt="BitChord" class="brand"><small>Unofficial web port</small></header>
 <section id="library" aria-labelledby="heading">
 <div class="section-heading"><h1 id="heading">Home</h1><span id="track-count">0 tracks</span></div>
-<div id="home-tools">
+<div id="discover">
+<div class="welcome discovery-hero"><span class="eyebrow">YOUR NEXT FAVORITE IS HERE</span><h2>Just press play.</h2><p>Discover music without an account. Stream Audius artists or pick a familiar song in YouTube's official player.</p><a class="primary" href="#music-search">Find your music</a></div>
+<form id="music-search" class="music-search"><label for="catalog-query">Search songs or artists</label><div class="search-line"><input id="catalog-query" type="search" placeholder="Try Bruno Mars, house, chill..." maxlength="160"><button type="submit">Search</button></div><label for="catalog-provider">Music source</label><select id="catalog-provider"><option value="audius">Audius — stream full available tracks</option><option value="youtube">YouTube — official videos</option></select></form>
+<div class="genre-chips" aria-label="Explore music"><button data-genre="">Discover</button><button data-genre="Electronic">Electronic</button><button data-genre="Hip-Hop/Rap">Hip-Hop</button><button data-genre="Pop">Pop</button><button data-genre="House">House</button><button id="fresh-music">Fresh picks</button></div>
+<div class="section-heading"><h2 id="catalog-heading">Discover on Audius</h2><button id="refresh-catalog" aria-label="Refresh music">Refresh</button></div>
+<p id="catalog-status" role="status" aria-live="polite">Loading music...</p><div id="catalog-results" class="music-grid"></div>
+<a id="youtube-search" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=official+music+videos">Search more music on YouTube ↗</a>
+<div class="section-heading"><h2>Pick a familiar favorite</h2><span>YouTube</span></div><p class="hint">A curated selection from official artist channels. YouTube controls availability and playback; keep its player visible.</p><div id="featured-music" class="music-grid"></div>
+<details class="link-card"><summary>Open a Spotify or YouTube link</summary><form id="provider-link-form"><label for="provider-link">Song, album or playlist URL</label><input id="provider-link" type="url" placeholder="https://open.spotify.com/playlist/..." required><button type="submit">Open official player</button></form><p class="hint">Public playlist links work without connecting an account. Private playlists may require the provider's app.</p></details>
+</div>
+<section id="account-panel" hidden aria-label="Connected music libraries"><h2>Your connected libraries</h2><p class="hint">Read your playlists here; playback stays with each provider. Account access lasts for this page session.</p>
+<article class="account-card"><h3>Spotify</h3><p id="spotify-status">App setup required before connecting.</p><div class="account-actions"><button id="spotify-connect" disabled>Connect Spotify</button><button id="spotify-refresh" hidden>Refresh Spotify playlists</button><button id="spotify-liked" hidden>Liked songs</button><button id="spotify-disconnect" hidden>Disconnect Spotify</button></div><div id="spotify-playlists" class="playlist-list"></div></article>
+<article class="account-card"><h3>YouTube playlists</h3><p id="google-status">App setup required before connecting.</p><p class="hint">Imports playlists exposed by the YouTube API. Your complete YouTube Music library, recommendations and uploads may not be available.</p><div class="account-actions"><button id="google-connect" disabled>Connect YouTube</button><button id="google-refresh" hidden>Refresh YouTube playlists</button><button id="google-disconnect" hidden>Disconnect YouTube</button></div><div id="google-playlists" class="playlist-list"></div></article>
+<div id="connected-tracks"><h3 id="connected-heading"></h3><p id="connected-status" role="status"></p><div id="connected-results" class="playlist-list"></div></div>
+<p class="hint"><a href="./PRIVACY.md" target="_blank" rel="noopener">Privacy and account data</a> · <a href="./INTEGRATIONS.md" target="_blank" rel="noopener">Owner setup instructions</a></p>
+</section>
+<div id="home-tools" hidden>
 <div class="welcome"><span class="eyebrow">MADE FOR LISTENING</span><h2>Bring your music.</h2>
 <p>Import music you own or have permission to play.</p>
 <button class="primary" id="import" disabled>Add music files</button>
@@ -37,11 +53,13 @@
 <div id="tracks" aria-label="Music library"></div>
 <div id="empty" class="empty"><img src="./assets/icon-original.png" alt=""><h2 id="empty-title">Your music, your space</h2><p id="empty-detail">Add a few tracks to build your library. Your imported music stays on this device.</p></div>
 </section>
+<section id="provider-player" hidden aria-label="Official music player"><div class="section-heading"><h2 id="provider-title"></h2><button id="provider-close" aria-label="Close provider player">Close</button></div><div id="embed-host"></div><p id="provider-hint" class="hint"></p><a id="provider-open" target="_blank" rel="noopener noreferrer">Open in provider ↗</a></section>
 <section id="now" aria-label="Now playing" hidden>
 <button id="close" aria-label="Close player"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
 <p id="playback-status" class="eyebrow">Ready when you are</p>
 <img id="art" src="./assets/icon-original.png" alt="BitChord artwork" class="art">
 <h2 id="song">No track selected</h2><p id="artist"></p>
+<p id="track-source" class="hint"></p>
 <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek" disabled>
 <div class="times"><span id="elapsed">0:00</span><span id="duration">0:00</span></div>
 <div class="controls">
@@ -70,5 +88,5 @@
 <button data-tab="Library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v18M10 3v18m6-18 5 17"/></svg><span>Library</span></button>
 </nav></footer>
 <audio id="audio" preload="metadata" playsinline></audio>
-<script type="module" src="./app.js"></script>
+<script type="module" src="./app.js?v=4"></script>
 </body></html>

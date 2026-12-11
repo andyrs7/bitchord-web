@@ -1,5 +1,12 @@
 # Verification
 
+## Discovery update (0.3.0)
+
+- 26 automated tests passed before publication, including prior playback regressions, ungated Audius catalog normalization, provider-URL validation, YouTube embed parameters, API failure handling, OAuth state/expiry validation, the RFC PKCE challenge test vector, secure pagination, refresh concurrency and disconnect-during-refresh.
+- Verified that the official public Audius trending endpoint returns streamable music without account credentials. Live-page CORS, stream decoding, layout and provider embeds are checked after deployment where the connected browser can reach the site.
+- Account Client IDs remain unconfigured. No real Spotify or Google OAuth consent, playlist import or account playback has been verified. Owner-supplied app configuration is required; example credentials from a screenshot are not used.
+- Existing physical-iPhone limitations below still apply. YouTube intentionally uses visible official video playback and stops when the page is hidden.
+
 ## Before publication
 
 - Node 24 syntax checks for application, helper and service worker.

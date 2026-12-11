@@ -5,7 +5,8 @@
 - Replaced account connections and developer configuration with a saved-link playlist shelf. No OAuth, API keys or Client IDs are required or requested.
 - 26 automated tests passed before publication: existing playback/catalog checks plus share-text parsing, canonical duplicate links, YouTube Music playlist identity, external-only provider classification, unsafe/phishing/account URL rejection, saved-link reload validation, storage failures and capacity handling.
 - Spotify and YouTube use official embedded players for supported full links. Pandora and other supported services are explicitly external links; the UI does not claim to copy their tracks into BitChord.
-- Real browser save/reload/rename/remove, provider players and mobile layout are verified after publication where possible. Provider sign-in/private access and physical iPhone behavior remain provider/device-dependent.
+- Live browser verified: pasted a public Spotify playlist with a tracking parameter, named/saved it, loaded its official player and saw its real track list (Spotify labeled playback Preview). Reload retained the saved link; rename and duplicate detection worked. A Pandora app share link was saved with the correct external href and no iframe. A YouTube Music playlist URL normalized to a visible official YouTube playlist player and loaded real content. Removed all generated test bookmarks afterward. Invalid lookalike-provider domains were rejected.
+- Final Library showed 0 saved links and no Spotify connect button. Browser error log was empty; a requested iPhone-size viewport had equal document client/scroll widths (no horizontal page overflow). Clipboard permission flow, private provider access and physical iPhone behavior were not exercised.
 
 ## Discovery update (0.3.0)
 

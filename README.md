@@ -1,10 +1,10 @@
-# BitChord Web - unofficial iPhone web player
+# BitChord Web — unofficial iPhone web player
 
 An independent browser adaptation of [BitChord Desktop Revived 1.10.1 Final](https://github.com/Bntagaaa/BitChord-Desktop-Revived/tree/1.10.1-Final), itself based on [BitChord](https://github.com/kushagrasinghx/BitChord). Started from the prepared BitChord Web Preview. This is a limited web player, not a feature-complete desktop port or an official BitChord release.
 
 ## Listen
 
-Open the GitHub Pages site in Safari. Share  Add to Home Screen. Import audio you own or have permission to play, or add an authorized direct HTTPS audio URL. Tap Play before locking your phone. Local tracks are stored in IndexedDB on that device; the app does not upload them. Keep the originals because iOS can evict website storage. Direct audio links need internet access. Do not put private audio, passwords, account tokens or signed private URLs in this repository.
+Open the GitHub Pages site in Safari. Share → Add to Home Screen. Import audio you own or have permission to play, or add an authorized direct HTTPS audio URL. Tap Play before locking your phone. Local tracks are stored in IndexedDB on that device; the app does not upload them. Keep the originals because iOS can evict website storage. Direct audio links need internet access. Do not put private audio, passwords, account tokens or signed private URLs in this repository.
 
 Uses one persistent HTML audio element, playback audio-session hints where supported, and Media Session metadata/actions for play, pause, previous, next, seek and stop. Background playback, headset controls, artwork and automatic next-track while locked depend on Safari/iOS and require physical iPhone testing. The service worker caches the application files; it does not keep JavaScript running or cache remote music. There are no silent-audio tricks or wake locks.
 

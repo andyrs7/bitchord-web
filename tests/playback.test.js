@@ -43,17 +43,27 @@ async function boot({saved=[],session={},storage=true,failDelete=false}={}) {
   const indexedDB={open(){if(!storage)throw new Error('storage denied');const request={result:db};queueMicrotask(()=>request.onsuccess());return request;}};
   class ObjectURL extends URL {static createObjectURL(){return 'blob:fixture-'+Math.random();}static revokeObjectURL(url){revoked.push(url);}}
   const navigator={audioSession:{},mediaSession:{setActionHandler:(name,fn)=>handlers[name]=fn,setPositionState(){}}};
+  let discoveryActions;
   const context=vm.createContext({document,navigator,indexedDB,URL:ObjectURL,location:{href:'https://example.github.io/bitchord-web/'},
     localStorage:{getItem:key=>local.get(key),setItem:(key,value)=>local.set(key,value)},
     MediaMetadata:class{constructor(value){Object.assign(this,value);}},audioURL,buildQueue,formatTime,
-    console,queueMicrotask,mountDiscovery:()=>({closeEmbed(){},show(){},record(){}})});
+    console,queueMicrotask,mountDiscovery:options=>{discoveryActions=options;return {closeEmbed(){},show(){},record(){}};}});
   context.window=context;context.addEventListener=()=>{};
   const source=fs.readFileSync(new URL('../app.js',import.meta.url),'utf8').replace(/^import .*;$/gm,'');
   vm.runInContext(source+'\nglobalThis.api={select,next,previous,removeTrack,add,seekTo,actions,saveSession,state:()=>({tracks,currentId,queue,history,repeat,shuffle,ready})};',context);
   await new Promise(resolve=>setImmediate(resolve));
-  return {api:context.api,audio,get,navigator,handlers,revoked,data,local};
+  return {api:context.api,audio,get,navigator,handlers,revoked,data,local,discoveryActions};
 }
 const tracks=['a','b','c'].map(id=>({id,title:`Track ${id}`,url:`https://example.org/${id}.mp3`,created:id.charCodeAt(0)}));
+test('discovery play stays in browsing and queue shortcuts preserve next-song order',async()=>{
+ const h=await boot({saved:tracks});h.discoveryActions.playTrack(tracks[0],tracks);
+ assert.equal(h.api.state().currentId,'a');assert.equal(h.audio.paused,false);
+ assert.notEqual(h.get('#library').hidden,true);
+ const extra={id:'audius:extra',title:'Extra',url:'https://example.org/extra.mp3'};
+ h.discoveryActions.enqueue(extra,true);assert.equal(h.api.state().queue[0],extra.id);
+ h.api.next();assert.equal(h.api.state().currentId,extra.id);
+ h.discoveryActions.enqueue(tracks[0],false);assert.equal(h.api.state().queue.at(-1),'a');
+});
 test('startup loads saved library without autoplay and restores position on metadata',async()=>{
   const h=await boot({saved:tracks,session:{currentId:'b',position:42,repeat:'all'}});
   assert.equal(h.api.state().currentId,'b');assert.equal(h.audio.paused,true);

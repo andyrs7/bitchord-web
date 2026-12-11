@@ -1,4 +1,4 @@
-import {parseShareLink,readSavedLinks,addSavedLink,writeSavedLinks} from './playlist-links.js?v=7';
+import {parseShareLink,readSavedLinks,addSavedLink,writeSavedLinks} from './playlist-links.js?v=8';
 const $=selector=>document.querySelector(selector);
 const node=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e;};
 export function mountPlaylists({showEmbed}) {

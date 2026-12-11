@@ -27,12 +27,12 @@ export async function catalogTracks({query='',genre='',latest=false,signal}={}) 
   else url.searchParams.set('time',latest?'week':'month');
   if (genre) url.searchParams.set('genre',genre);
   const response=await fetch(url,{signal});
-  if (!response.ok) throw new Error(response.status===429?'The music catalog is busy. Try again shortly.':'The music catalog could not load. Try again or use the featured YouTube songs.');
+  if (!response.ok) throw new Error(response.status===429?'The music catalog is busy. Try again shortly.':'The music catalog could not load. Tap Refresh to try again.');
   const body=await response.json();
   if(!Array.isArray(body.data))throw new Error('The music catalog returned an unexpected response.');
   return body.data.map(normalizeAudius).filter(Boolean);
 }
-export { parseShareLink as parseProviderLink } from './playlist-links.js?v=7';
+export { parseShareLink as parseProviderLink } from './playlist-links.js?v=8';
 export function embedURL(item,origin) {
   if(item.provider==='Spotify' && ['playlist','album','track','artist'].includes(item.kind) && /^[a-zA-Z0-9]{22}$/.test(item.id))
     return `https://open.spotify.com/embed/${item.kind}/${item.id}`;

@@ -1,7 +1,7 @@
-import {catalogTracks,embedURL} from './catalog.js?v=7';
-import {mountPlaylists} from './playlist-ui.js?v=7';
-import {searchMusic} from './music-search.js?v=7';
-import {readRecent,rememberTrack,HISTORY_KEY} from './listening-history.js?v=7';
+import {catalogTracks,embedURL} from './catalog.js?v=8';
+import {mountPlaylists} from './playlist-ui.js?v=8';
+import {searchMusic} from './music-search.js?v=8';
+import {readRecent,rememberTrack,HISTORY_KEY} from './listening-history.js?v=8';
 import {formatTime} from './player-state.js';
 const $=selector=>document.querySelector(selector);
 function element(tag,text,className){const e=document.createElement(tag);if(text)e.textContent=text;if(className)e.className=className;return e;}

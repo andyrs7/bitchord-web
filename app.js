@@ -1,6 +1,6 @@
 // BitChord Web adaptation, GPL-3.0. See README.md for original sources.
 import { audioURL, buildQueue, formatTime } from './player-state.js';
-import { mountDiscovery } from './discovery-ui.js?v=7';
+import { mountDiscovery } from './discovery-ui.js?v=8';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const audio = $('#audio'), icon = './assets/icon-original.png';
 let tracks = [], currentId = null, queue = [], history = [];
@@ -145,6 +145,7 @@ function render() {
   $('#empty-detail').textContent = savedCount ? 'Try another song name.'
     : 'Add a few tracks to build your library. Your imported music stays on this device.';
   $('#track-count').textContent = `${savedCount} saved ${savedCount === 1 ? 'track' : 'tracks'}`;
+  $('#track-count').hidden = tab !== 'Library';
   const upcoming = $('#queue'); upcoming.replaceChildren();
   queue.forEach(id => {
     const track = tracks.find(t => t.id === id); if (!track) return;

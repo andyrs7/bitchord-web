@@ -1,7 +1,8 @@
-import {catalogTracks,embedURL} from './catalog.js?v=8';
-import {mountPlaylists} from './playlist-ui.js?v=8';
-import {searchMusic} from './music-search.js?v=8';
-import {readRecent,rememberTrack,HISTORY_KEY} from './listening-history.js?v=8';
+import {mountTaste} from './taste-ui.js?v=9';
+import {catalogTracks,embedURL} from './catalog.js?v=9';
+import {mountPlaylists} from './playlist-ui.js?v=9';
+import {searchMusic} from './music-search.js?v=9';
+import {readRecent,rememberTrack,HISTORY_KEY} from './listening-history.js?v=9';
 import {formatTime} from './player-state.js';
 const $=selector=>document.querySelector(selector);
 function element(tag,text,className){const e=document.createElement(tag);if(text)e.textContent=text;if(className)e.className=className;return e;}
@@ -37,15 +38,17 @@ export function mountDiscovery({playTrack,pauseLocal,enqueue}) {
     const play=element('button',null,'song-main');play.setAttribute('aria-label',`Play ${track.title} by ${track.artist}`);
     const text=element('span',null,'song-copy');text.append(element('strong',track.title),element('small',track.artist));
     play.append(image(track),text,element('span','▶','row-play'));play.onclick=()=>playTrack(track,collection);
-    row.append(play,element('span',formatTime(track.duration),'row-duration'),songMenu(track));return row;
+    row.append(play,element('span',formatTime(track.duration),'row-duration'),songMenu(track));row.append(taste.buttons(track));return row;
   }
   function audioCard(track,collection){
     const card=element('article',null,'music-card'),button=element('button');button.setAttribute('aria-label',`Play ${track.title} by ${track.artist}`);
     button.append(image(track),element('strong',track.title),element('span',track.artist,'muted'));button.onclick=()=>playTrack(track,collection);
-    card.append(button);return card;
+    card.append(button,taste.buttons(track));return card;
   }
+  const taste=mountTaste({playTrack,audioCard,onSearch:term=>{$('#catalog-query').value=term;query=term;type='songs';enterSearch();runSearch();}});
+  taste.start();
   function renderRecent(){const list=$('#recent-tracks');list.replaceChildren();recent.slice(0,8).forEach(track=>list.append(audioCard(track,recent)));$('#recent-section').hidden=!recent.length;}
-  function record(track){recent=rememberTrack(recent,track);try{localStorage.setItem(HISTORY_KEY,JSON.stringify(recent));}catch{}renderRecent();}
+  function record(track){taste.record(track);recent=rememberTrack(recent,track);try{localStorage.setItem(HISTORY_KEY,JSON.stringify(recent));}catch{}renderRecent();}
   function renderAudio(collection){
     const list=$('#catalog-results');list.replaceChildren();list.className=view==='Home'?'music-grid':'song-list';
     collection.forEach((track,index)=>list.append(view==='Home'?audioCard(track,collection):audioRow(track,collection,index)));
@@ -58,7 +61,7 @@ export function mountDiscovery({playTrack,pauseLocal,enqueue}) {
       const glyph=element('span',type==='artists'?'A':type==='albums'?'LP':'\u266b','catalog-glyph');glyph.setAttribute('aria-hidden','true');
       const text=element('div',null,'song-copy');text.append(element('strong',item.title),element('small',type==='artists'?'Artist':`${item.artist}${type==='songs'&&item.album?' - '+item.album:''}`));
       const links=element('div',null,'service-links');links.append(external('Apple Music',item.source),external('Spotify',item.spotify));
-      row.append(glyph,text,links);list.append(row);
+      row.append(glyph,text,links);if(type==='songs')row.append(taste.buttons({...item,id:'catalog:'+item.id}));list.append(row);
     });
   }
   function state(){
@@ -66,14 +69,14 @@ export function mountDiscovery({playTrack,pauseLocal,enqueue}) {
     $('#search-tabs').hidden=view!=='Search';$('#search-empty').hidden=view!=='Search'||query.length>=2;
     $('#audio-panel').hidden=view==='Search'&&(query.length<2||type!=='songs');
     $('#service-heading').textContent={songs:'Songs',artists:'Artists',albums:'Albums'}[type];
-    $('#catalog-heading').textContent=view==='Search'?'Play here':weekly?'This week':'Discover music';
+    $('#catalog-heading').textContent=view==='Search'?'Play here':weekly?'This week':'Trending on Audius';
     $('#discover').hidden=view==='Library';playlists.show(view);
     document.querySelectorAll('[data-search-type]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.searchType===type)));
   }
   async function loadHome(){
     const id=++sequence;controller?.abort();controller=new AbortController();const active=controller,timer=setTimeout(()=>active.abort(),15000);
     $('#catalog-status').textContent='Finding music...';
-    try{const songs=await catalogTracks({genre,latest:weekly,signal:active.signal});if(id!==sequence)return;home=songs;homeReady=true;renderAudio(home);$('#catalog-status').textContent=`${home.length} songs ready to play · Audius`;}
+    try{const songs=await catalogTracks({genre,latest:weekly,signal:active.signal});if(id!==sequence)return;home=songs;homeReady=true;if(!genre&&!weekly)taste.setPopular(home);renderAudio(home);taste.repaint();$('#catalog-status').textContent=`${home.length} songs ready to play · Audius`;}
     catch(error){if(id===sequence)$('#catalog-status').textContent=error.name==='AbortError'?'Music loading timed out. Tap Refresh to retry.':error.message;}
     finally{clearTimeout(timer);}
   }
@@ -105,7 +108,7 @@ export function mountDiscovery({playTrack,pauseLocal,enqueue}) {
   renderRecent();state();loadHome();
   return {closeEmbed,record,show(name){
     if(view!==name)closeEmbed();view=name;query=$('#catalog-query').value.trim();state();
-    if(name==='Home'){clearTimeout(debounce);controller?.abort();sequence++;renderAudio(home);$('#catalog-status').textContent=homeReady?`${home.length} songs ready to play · Audius`:'Finding music...';if(!homeReady)loadHome();}
+    if(name==='Home'){clearTimeout(debounce);controller?.abort();sequence++;renderAudio(home);taste.repaint();$('#catalog-status').textContent=homeReady?`${home.length} songs ready to play · Audius`:'Finding music...';if(!homeReady)loadHome();}
     if(name==='Search'&&query.length<2){$('#service-results').replaceChildren();$('#catalog-results').replaceChildren();}
     else if(name==='Search'){clearTimeout(debounce);debounce=setTimeout(runSearch,0);}
   }};

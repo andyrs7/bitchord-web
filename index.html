@@ -11,7 +11,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./assets/icon-180.png">
 <link rel="icon" href="./assets/icon-original.png">
-<link rel="stylesheet" href="./style.css?v=8">
+<link rel="stylesheet" href="./style.css?v=9">
 <title>BitChord Web</title>
 </head>
 <body>
@@ -24,6 +24,9 @@
 <div id="search-tabs" class="genre-chips" aria-label="Search categories" hidden><button data-search-type="songs" aria-pressed="true">Songs</button><button data-search-type="artists" aria-pressed="false">Artists</button><button data-search-type="albums" aria-pressed="false">Albums</button></div>
 <div id="home-features">
 <div class="home-shortcuts"><button id="home-search">Find a song <span>Search music</span></button><button id="open-playlists">Your playlists <span>Saved share links</span></button></div>
+<section id="popular-picks"><div class="section-heading"><h2>Popular artist picks</h2><span>Explore artists</span></div><p class="hint">A starting selection, not a live popularity chart. Open a search to find their songs.</p><div class="genre-chips"><button data-suggestion="Bruno Mars">Bruno Mars</button><button data-suggestion="Bad Bunny">Bad Bunny</button><button data-suggestion="Taylor Swift">Taylor Swift</button><button data-suggestion="SZA">SZA</button><button data-suggestion="The Weeknd">The Weeknd</button></div></section>
+<section id="for-you-section"><div class="section-heading"><h2>Made for you</h2><button id="refresh-your-mix">Refresh mix</button></div><p id="taste-status" class="hint" role="status"></p><div id="taste-artists" class="genre-chips"></div><p id="mix-status" class="hint" role="status">Your suggestions will appear as music loads.</p><div id="for-you-tracks" class="horizontal-shelf"></div><button id="play-your-mix" class="primary" disabled>Play your mix</button><details class="taste-help"><summary>How your suggestions work</summary><p class="hint">A simple on-device recommender learns artists and genres from plays, likes and songs saved to My mix. It blends similar Audius tracks with trending discoveries. It is not a remote AI service. Full audio here comes from Audius; catalog songs open their music service. Pasted playlist links do not expose their song lists. Preferences stay in this browser; suggestion queries go to Audius.</p><button id="reset-taste">Reset taste and My mix</button></details></section>
+<section id="my-mix-section" hidden><div class="section-heading"><h2>My mix</h2><span>Your saved songs</span></div><div id="my-mix-tracks" class="horizontal-shelf"></div></section>
 <section id="recent-section" hidden><div class="section-heading"><h2>Recently played</h2><span>On this device</span></div><div id="recent-tracks" class="horizontal-shelf"></div></section>
 <div class="genre-chips" aria-label="Explore music"><button data-genre="" aria-pressed="true">Discover</button><button data-genre="Pop">Pop</button><button data-genre="Hip-Hop/Rap">Hip-Hop</button><button data-genre="Electronic">Electronic</button><button data-genre="House">House</button><button id="fresh-music">This week</button></div>
 </div>
@@ -97,5 +100,5 @@
 <button data-tab="Library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v18M10 3v18m6-18 5 17"/></svg><span>Library</span></button>
 </nav></footer>
 <audio id="audio" preload="metadata" playsinline></audio>
-<script type="module" src="./app.js?v=8"></script>
+<script type="module" src="./app.js?v=9"></script>
 </body></html>

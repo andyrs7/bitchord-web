@@ -14,7 +14,7 @@ export function normalizeAudius(track) {
   if (!track || !/^[a-zA-Z0-9]+$/.test(track.id || '') || track.is_streamable !== true ||
       track.is_stream_gated || track.is_available === false || track.is_delete || track.access?.stream === false) return null;
   return { id:`audius:${track.id}`, providerId:track.id, provider:'Audius',
-    title:String(track.title || 'Untitled'), artist:String(track.user?.name || 'Audius artist'),duration:Number(track.duration)||0,
+    title:String(track.title || 'Untitled'), artist:String(track.user?.name || 'Audius artist'),genre:String(track.genre||''),duration:Number(track.duration)||0,
     artwork:safeHTTPS(track.artwork?.['480x480'] || track.artwork?.['150x150']),
     source:safeHTTPS(track.permalink?.startsWith('/') ? `https://audius.co${track.permalink}` : track.permalink, 'https://audius.co'),
     // Resolve through the official stream endpoint each time; never persist expiring CDN signatures.
@@ -32,7 +32,7 @@ export async function catalogTracks({query='',genre='',latest=false,signal}={}) 
   if(!Array.isArray(body.data))throw new Error('The music catalog returned an unexpected response.');
   return body.data.map(normalizeAudius).filter(Boolean);
 }
-export { parseShareLink as parseProviderLink } from './playlist-links.js?v=8';
+export { parseShareLink as parseProviderLink } from './playlist-links.js?v=9';
 export function embedURL(item,origin) {
   if(item.provider==='Spotify' && ['playlist','album','track','artist'].includes(item.kind) && /^[a-zA-Z0-9]{22}$/.test(item.id))
     return `https://open.spotify.com/embed/${item.kind}/${item.id}`;

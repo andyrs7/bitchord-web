@@ -18,6 +18,8 @@ See [sharing help](./INTEGRATIONS.md) and [privacy/data handling](./PRIVACY.md).
 
 ## Music without signing in
 
+Home includes popular artist starting points, live Audius trending music, Made for you and My mix. Like a song or save it to My mix to strengthen artist/genre preferences; plays count less. An explainable on-device ranking blends matching artist/genre results with trending discoveries and limits repeated artists. This is a lightweight recommender, not a remote AI model. My mix and taste preferences persist only in this browser. Catalog songs saved to My mix remain service links, not copied audio. Pasted provider playlist bookmarks cannot reveal their contents or train taste automatically. Reset taste and My mix clears those recommendation signals while leaving playlist bookmarks and imported files intact.
+
 Home opens to playable Audius music, genre browsing, weekly discovery and a locally saved Recently played shelf. Tapping a song starts audio while you keep browsing; the mini-player opens Now playing. Search has Songs, Artists and Albums categories with mainstream catalog metadata from Apple's public search endpoint. Catalog rows link to Apple Music and Spotify; they are not playable BitChord streams. A separate Play here section contains available full Audius audio with Play next and Add to queue actions. Audius may return remixes or covers and is not the complete mainstream catalog. No developer credentials are required.
 
 This remains a web adaptation, not feature parity with the native app. The original InnerTube/NewPipe stream resolver is not included. There is no automatic private playlist import or full Spotify playback inside BitChord.

@@ -18,5 +18,7 @@ jobs:
       - run: node --check discovery-ui.js
       - run: node --check music-search.js
       - run: node --check listening-history.js
+      - run: node --check recommendations.js
+      - run: node --check taste-ui.js
       - run: node --check sw.js
       - run: node --test tests/*.test.js

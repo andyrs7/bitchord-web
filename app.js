@@ -1,6 +1,6 @@
 // BitChord Web adaptation, GPL-3.0. See README.md for original sources.
 import { audioURL, buildQueue, formatTime } from './player-state.js';
-import { mountDiscovery } from './discovery-ui.js?v=8';
+import { mountDiscovery } from './discovery-ui.js?v=9';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const audio = $('#audio'), icon = './assets/icon-original.png';
 let tracks = [], currentId = null, queue = [], history = [];

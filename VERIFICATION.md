@@ -1,5 +1,9 @@
 # Verification
 
+## Taste recommendations (0.6.0)
+
+35 local regression tests pass, covering weighted artist/genre ranking, likes/save toggles, cold-start trending fallback, duplicate and artist diversity limits, bounded repeat-play signals, metadata-only catalog saves and corrupted/unavailable storage. Home adds popular artist starting points, Made for you, My mix, Like/Save actions and a profile reset. Live browser verification follows publication. Physical iPhone background/lock-screen behavior remains unverified.
+
 ## Saved share links update (0.4.0)
 
 - Replaced account connections and developer configuration with a saved-link playlist shelf. No OAuth, API keys or Client IDs are required or requested.

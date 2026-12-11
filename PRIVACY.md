@@ -10,6 +10,8 @@ Saved links are revalidated when loaded. The app rejects embedded passwords, acc
 
 ## Provider services
 
+Taste preferences (up to 200 song metadata records, capped play counts, likes and My mix saves) are stored in localStorage on this device. No AI API receives the profile. Recommendation matching runs locally; artist/genre queries go to Audius to obtain candidate songs. Use Home > How your suggestions work > Reset taste and My mix to clear this profile and song saves. Clear website data to remove all stored data. Storage failures are surfaced as session-only preferences. Pasted playlist links do not expose private tracks and are not used to infer their contents.
+
 Opening a Spotify or YouTube embedded player contacts that service; it may use provider cookies, IP/browser information and its own sign-in or subscription rules. YouTube's video player stays visible and is removed when the page is hidden. BitChord does not extract YouTube audio, hide video playback or block ads.
 
 Opening a saved external link, including Pandora and the other supported services, sends you to the provider's app or website in a separate tab. The provider determines access and playback. No BitChord account connection is made and no provider password is requested by BitChord. Links with provider sharing tokens can grant access to shareable content, so treat them according to the provider's sharing rules.

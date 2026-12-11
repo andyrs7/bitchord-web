@@ -11,24 +11,26 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./assets/icon-180.png">
 <link rel="icon" href="./assets/icon-original.png">
-<link rel="stylesheet" href="./style.css?v=6">
+<link rel="stylesheet" href="./style.css?v=7">
 <title>BitChord Web</title>
 </head>
 <body>
 <main>
 <header><img src="./assets/logo.png" alt="BitChord" class="brand"><small>Unofficial web port</small></header>
 <section id="library" aria-labelledby="heading">
-<div class="section-heading"><h1 id="heading">Home</h1><span id="track-count">0 tracks</span></div>
+<div class="section-heading"><h1 id="heading">Listen now</h1><span id="track-count">0 tracks</span></div>
 <div id="discover">
-<div class="welcome discovery-hero"><span class="eyebrow">YOUR NEXT FAVORITE IS HERE</span><h2>Just press play.</h2><p>Discover music without an account. Stream Audius artists or pick a familiar song in YouTube's official player.</p><a class="primary" href="#music-search">Find your music</a> <button id="open-playlists">Paste a playlist link</button></div>
-<div class="section-heading"><h2>Pick a familiar favorite</h2><span>YouTube</span></div><p class="hint">A curated selection from official artist channels. YouTube controls availability and playback; keep its player visible.</p><div id="featured-music" class="music-grid"></div>
-<form id="music-search" class="music-search"><label for="catalog-query">Search songs or artists</label><div class="search-line"><input id="catalog-query" type="search" placeholder="Try Bruno Mars, house, chill..." maxlength="160"><button type="submit">Search</button></div><label for="catalog-provider">Music source</label><select id="catalog-provider"><option value="audius">Audius — stream full available tracks</option><option value="youtube">YouTube — official videos</option></select></form>
-<div class="genre-chips" aria-label="Explore music"><button data-genre="">Discover</button><button data-genre="Electronic">Electronic</button><button data-genre="Hip-Hop/Rap">Hip-Hop</button><button data-genre="Pop">Pop</button><button data-genre="House">House</button><button id="fresh-music">Fresh picks</button></div>
-<div class="section-heading"><h2 id="catalog-heading">Discover on Audius</h2><button id="refresh-catalog" aria-label="Refresh music">Refresh</button></div>
-<p id="catalog-status" role="status" aria-live="polite">Loading music...</p><div id="catalog-results" class="music-grid"></div>
-<a id="youtube-search" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=official+music+videos">Search more music on YouTube ↗</a>
-
-
+<form id="music-search" class="music-search"><label for="catalog-query" class="sr-only">Search songs, artists or albums</label><div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="catalog-query" type="search" placeholder="Songs, artists, albums" autocomplete="off" maxlength="160"><button type="submit" aria-label="Search music">Search</button></div></form>
+<div id="search-tabs" class="genre-chips" aria-label="Search categories" hidden><button data-search-type="songs" aria-pressed="true">Songs</button><button data-search-type="artists" aria-pressed="false">Artists</button><button data-search-type="albums" aria-pressed="false">Albums</button></div>
+<div id="home-features">
+<div class="home-shortcuts"><button id="home-search">Find a song <span>Search music</span></button><button id="open-playlists">Your playlists <span>Saved share links</span></button></div>
+<section id="recent-section" hidden><div class="section-heading"><h2>Recently played</h2><span>On this device</span></div><div id="recent-tracks" class="horizontal-shelf"></div></section>
+<div class="genre-chips" aria-label="Explore music"><button data-genre="" aria-pressed="true">Discover</button><button data-genre="Pop">Pop</button><button data-genre="Hip-Hop/Rap">Hip-Hop</button><button data-genre="Electronic">Electronic</button><button data-genre="House">House</button><button id="fresh-music">This week</button></div>
+</div>
+<section id="service-panel" hidden aria-labelledby="service-heading"><div class="section-heading"><h2 id="service-heading">Songs</h2><span>Apple catalog</span></div><p id="service-status" role="status" aria-live="polite"></p><div id="service-results" class="song-list"></div><p class="hint">Catalog matches open in Apple Music or Spotify. Full playback there follows the service's sign-in and subscription rules. These are not BitChord audio streams.</p></section>
+<section id="audio-panel"><div class="section-heading"><div><h2 id="catalog-heading">Discover music</h2><span class="shelf-subtitle">Full audio on Audius</span></div><button id="refresh-catalog" aria-label="Refresh music">Refresh</button></div><p id="catalog-status" role="status" aria-live="polite">Finding music...</p><div id="catalog-results" class="music-grid"></div><button id="play-collection" class="primary" hidden>Play these songs</button></section>
+<div id="search-empty" class="empty" hidden><h2>Find your next favorite</h2><p>Search a song, artist or album. Available audio plays here; mainstream catalog matches link to their music service.</p><div class="genre-chips" aria-label="Try a search"><button data-suggestion="Bruno Mars">Bruno Mars</button><button data-suggestion="Bad Bunny">Bad Bunny</button><button data-suggestion="chill">Chill</button></div></div>
+<p class="catalog-disclosure">Independent BitChord web adaptation. Direct playback uses Audius and your imported audio; it does not include the original app's YouTube Music playback engine.</p>
 </div>
 <section id="playlist-hub" hidden aria-label="Saved playlist links">
 <div class="section-heading"><h2>Your playlists, one place.</h2><span id="saved-playlist-count">0 saved links</span></div>
@@ -95,5 +97,5 @@
 <button data-tab="Library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v18M10 3v18m6-18 5 17"/></svg><span>Library</span></button>
 </nav></footer>
 <audio id="audio" preload="metadata" playsinline></audio>
-<script type="module" src="./app.js?v=6"></script>
+<script type="module" src="./app.js?v=7"></script>
 </body></html>

@@ -52,3 +52,8 @@ No physical iPhone, lock-screen, headset or interruption checks have been comple
 - Help reported Music saved on this device and Offline app ready. This verifies service-worker installation; airplane-mode reopening was not exercised.
 - No browser warning/error logs were recorded. Generated test tracks were removed after the checks; no personal music was used or uploaded.
 - These are desktop-browser observations at mobile viewport sizes, not Safari/iOS or lock-screen acceptance results.
+
+
+## Song-first update (0.5.0)
+
+30 local regression tests pass, including catalog link safety, metadata-only mainstream results, search categories/ranking and sanitized listening history. Home now has playable music shelves; Search separates provider catalog matches from full Audius audio. Queue shortcuts and persistent recent listening are added. These automated checks do not verify Safari background audio or lock-screen behavior on a physical iPhone. The original native stream extraction engine remains unported. Live browser and CI verification are recorded after publishing.

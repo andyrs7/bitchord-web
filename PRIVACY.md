@@ -14,7 +14,7 @@ Opening a Spotify or YouTube embedded player contacts that service; it may use p
 
 Opening a saved external link, including Pandora and the other supported services, sends you to the provider's app or website in a separate tab. The provider determines access and playback. No BitChord account connection is made and no provider password is requested by BitChord. Links with provider sharing tokens can grant access to shareable content, so treat them according to the provider's sharing rules.
 
-Discovery searches are sent from your browser directly to Audius, which supplies streamable public music and artwork. YouTube thumbnails may load from YouTube's thumbnail servers. In-app YouTube search filters the curated selection; external YouTube search sends the search query to YouTube when you open its link.
+Audio discovery queries go directly from your browser to Audius, which supplies public music and artwork. Mainstream catalog queries go to Apple's public iTunes Search endpoint using its documented JSONP interface; this loads provider JavaScript. Catalog results are cached in memory for five minutes, with no preview audio or Apple artwork playback. Opening Apple Music or Spotify links contacts those services. Recently played Audius track metadata is saved locally; clear website data to remove it.
 
 Account authorization code has been removed; there are no Client IDs, API keys, OAuth access tokens or refresh tokens needed for this version. The old temporary Spotify sign-in verifier/state is removed from this tab's storage when the playlist feature initializes. If you previously granted an unrelated provider app permission, manage that permission in your provider's account settings.
 

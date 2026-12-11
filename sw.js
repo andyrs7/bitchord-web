@@ -1,5 +1,5 @@
-const CACHE='bitchord-shell-v6';
-const SHELL=['./','./index.html','./style.css?v=6','./app.js?v=6','./player-state.js','./catalog.js?v=6','./playlist-links.js?v=6','./playlist-ui.js?v=6','./discovery-ui.js?v=6','./PRIVACY.md','./INTEGRATIONS.md','./LICENSE','./manifest.webmanifest', ...['logo.png','icon-original.png','icon-180.png','icon-192.png','icon-512.png','play.svg','pause.svg','next.svg','previous.svg','shuffle.svg','repeat.svg','repeat_one.svg'].map(x=>'./assets/'+x)];
+const CACHE='bitchord-shell-v7';
+const SHELL=['./','./index.html','./style.css?v=7','./app.js?v=7','./player-state.js','./catalog.js?v=7','./playlist-links.js?v=7','./playlist-ui.js?v=7','./discovery-ui.js?v=7','./music-search.js?v=7','./listening-history.js?v=7','./PRIVACY.md','./INTEGRATIONS.md','./LICENSE','./manifest.webmanifest', ...['logo.png','icon-original.png','icon-180.png','icon-192.png','icon-512.png','play.svg','pause.svg','next.svg','previous.svg','shuffle.svg','repeat.svg','repeat_one.svg'].map(x=>'./assets/'+x)];
 self.addEventListener('install', e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('bitchord-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

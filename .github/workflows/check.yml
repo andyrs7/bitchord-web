@@ -16,5 +16,7 @@ jobs:
       - run: node --check playlist-links.js
       - run: node --check playlist-ui.js
       - run: node --check discovery-ui.js
+      - run: node --check music-search.js
+      - run: node --check listening-history.js
       - run: node --check sw.js
       - run: node --test tests/*.test.js

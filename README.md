@@ -18,7 +18,9 @@ See [sharing help](./INTEGRATIONS.md) and [privacy/data handling](./PRIVACY.md).
 
 ## Music without signing in
 
-Home loads publicly streamable Audius music with search and genre filters, plus featured songs from official YouTube artist channels. Audius is not the complete Spotify/YouTube catalog. YouTube search filters the featured selection and offers an external link to search the full YouTube service.
+Home opens to playable Audius music, genre browsing, weekly discovery and a locally saved Recently played shelf. Tapping a song starts audio while you keep browsing; the mini-player opens Now playing. Search has Songs, Artists and Albums categories with mainstream catalog metadata from Apple's public search endpoint. Catalog rows link to Apple Music and Spotify; they are not playable BitChord streams. A separate Play here section contains available full Audius audio with Play next and Add to queue actions. Audius may return remixes or covers and is not the complete mainstream catalog. No developer credentials are required.
+
+This remains a web adaptation, not feature parity with the native app. The original InnerTube/NewPipe stream resolver is not included. There is no automatic private playlist import or full Spotify playback inside BitChord.
 
 ## Listen on iPhone
 

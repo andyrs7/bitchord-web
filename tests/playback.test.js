@@ -46,7 +46,7 @@ async function boot({saved=[],session={},storage=true,failDelete=false}={}) {
   const context=vm.createContext({document,navigator,indexedDB,URL:ObjectURL,location:{href:'https://example.github.io/bitchord-web/'},
     localStorage:{getItem:key=>local.get(key),setItem:(key,value)=>local.set(key,value)},
     MediaMetadata:class{constructor(value){Object.assign(this,value);}},audioURL,buildQueue,formatTime,
-    console,queueMicrotask,mountDiscovery:()=>({closeEmbed(){},show(){}})});
+    console,queueMicrotask,mountDiscovery:()=>({closeEmbed(){},show(){},record(){}})});
   context.window=context;context.addEventListener=()=>{};
   const source=fs.readFileSync(new URL('../app.js',import.meta.url),'utf8').replace(/^import .*;$/gm,'');
   vm.runInContext(source+'\nglobalThis.api={select,next,previous,removeTrack,add,seekTo,actions,saveSession,state:()=>({tracks,currentId,queue,history,repeat,shuffle,ready})};',context);

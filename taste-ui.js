@@ -10,6 +10,7 @@ export function mountTaste({playTrack,audioCard,onSearch}){
   const group=node('div');group.className='taste-actions';
   for(const [action,label] of [['like','Like'],['save','Save to My mix']]){
    const b=node('button',label);b.dataset.tasteAction=action;b.dataset.songId=track.id;b.setAttribute('aria-label',`${label}: ${track.title}`);
+   const row=taste.songs.find(row=>row.song.id===track.id),active=Boolean(row?.[action==='like'?'liked':'saved']);b.setAttribute('aria-pressed',String(active));if(active)b.textContent=action==='like'?'Liked':'Saved to My mix';
    b.onclick=()=>{taste=signal(taste,track,action);persist();render();schedule();};group.append(b);
   }return group;
  }

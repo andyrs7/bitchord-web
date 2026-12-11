@@ -1,5 +1,9 @@
 # BitChord Web — unofficial iPhone web player
 
+## [🎵 Open BitChord Web](https://andyrs7.github.io/bitchord-web/)
+
+**Tap the link above to use the player — no download needed.** On iPhone, open it in Safari and choose Share → Add to Home Screen.
+
 An independent browser adaptation of [BitChord Desktop Revived 1.10.1 Final](https://github.com/Bntagaaa/BitChord-Desktop-Revived/tree/1.10.1-Final), itself based on [BitChord](https://github.com/kushagrasinghx/BitChord). Started from the prepared BitChord Web Preview. This is a limited web player, not a feature-complete desktop port or an official BitChord release.
 
 ## Listen

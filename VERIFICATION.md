@@ -5,7 +5,7 @@
 - Node 24 syntax checks for application, helper and service worker.
 - 15 automated tests passed: sequence/shuffle queues, repeat and previous, Media Session action wiring and bounded seek, saved-position restore without autoplay, Blob URL cleanup, stale play rejection, denied storage, failed deletion, authorized-URL validation, time formatting, complete cached-shell assets, Pages subpath manifest, actual PNG icon dimensions, unique HTML IDs and accessible import fields.
 - Tests use DOM/media/storage doubles; they do not establish real browser codec decoding or iOS background playback.
-- Local browser preview attempted but localhost connection timed out in this managed workspace. Browser rendering and playback will be checked on the HTTPS deployment where possible.
+- Local browser preview attempted but localhost connection timed out in this managed workspace. The HTTPS deployment was subsequently tested in the connected desktop browser at mobile viewport sizes.
 - Only web code, public original branding assets, license and documentation are included. No personal music or credentials are included.
 
 ## Physical iPhone acceptance checklist — pending
@@ -22,3 +22,14 @@ Use the actual HTTPS Pages URL on an iPhone (including the user's iPhone 14 Pro 
 8. Verify private/session-only storage failure messaging and long track names where possible.
 
 No physical iPhone, lock-screen, headset or interruption checks have been completed by the agent.
+
+## HTTPS browser verification
+
+- GitHub Actions: syntax and all 15 automated checks passed before Pages was enabled. Pages build/deployment completed successfully.
+- Original branding, navigation, import/link controls and empty state rendered at an iPhone 14 Pro Max-sized viewport (430 × 932 requested). A narrower viewport was also checked: document scroll width equaled client width, with no horizontal overflow.
+- Imported two original generated 20-second WAV test tones through the file chooser. Both decoded successfully; media duration was 20 seconds and playback time advanced.
+- Play, pause, seek, next/previous controls, automatic advancement at end-of-track, repeat-one at end-of-track, search/no-results and removal worked in the browser.
+- Reload restored the two saved imported tracks, selection and approximately 6.3-second position, paused without autoplay.
+- Help reported Music saved on this device and Offline app ready. This verifies service-worker installation; airplane-mode reopening was not exercised.
+- No browser warning/error logs were recorded. Generated test tracks were removed after the checks; no personal music was used or uploaded.
+- These are desktop-browser observations at mobile viewport sizes, not Safari/iOS or lock-screen acceptance results.
